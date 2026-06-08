@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --radius-3xl: 1.5rem;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+::selection {
+  background-color: #e0e7ff;
+  color: #312e81;
+}
+
+body {
+  @apply antialiased text-slate-800 bg-slate-50 font-sans;
+}
+
+/*
+ * Pantallas donde el layout es “tipo móvil” (breakpoint lg de Tailwind = 1024px).
+ * Bajar el tamaño raíz escala proporcionalmente textos en rem (~81% vs 16px desktop),
+ * sin cambiar cada componente suelto. Viewports muy estrechos bajan un poco más.
+ */
+@media (max-width: 1023px) {
+  html {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 400px) {
+  html {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 340px) {
+  html {
+    font-size: 11px;
+  }
+}
+
+h1, h2, h3, h4 {
+  @apply tracking-tight;
+}
+
+@utility custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--color-slate-200);
+    border-radius: 10px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-slate-300);
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "5Coin - Control de Finanzas",
+  "description": "Una aplicación minimalista para el control de finanzas personales, presupuestos, ahorros (50/30/20) y gamificación.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
